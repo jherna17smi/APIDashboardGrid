@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API Dashboard Grid (8 Mini Apps)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>API Dashboard Grid</h1>
+      <p>8 mini apps • each cell fetches from a different real-world API</p>
+    </div>
+    <div class="hint">
+      Tip: open DevTools → Console and use <code>console.log(data)</code> while debugging.
+    </div>
+  </header>
+
+  <main class="grid">
+    <!-- 1) DOG -->
+    <section class="card" id="dogCard">
+      <div class="card__head">
+        <h2>🐶 Dog Image</h2>
+        <button class="btn" data-action="dog-refresh">Refresh</button>
+      </div>
+      <div class="status" data-status="dog"></div>
+      <div class="content" id="dogContent">
+        <img class="media" id="dogImg" alt="Random dog" />
+      </div>
+      <small class="meta">API: dog.ceo</small>
+    </section>
+
+    <!-- 2) CAT -->
+    <section class="card" id="catCard">
+      <div class="card__head">
+        <h2>🐱 Cat Image</h2>
+        <button class="btn" data-action="cat-refresh">Refresh</button>
+      </div>
+      <div class="status" data-status="cat"></div>
+      <div class="content" id="catContent">
+        <img class="media" id="catImg" alt="Random cat" />
+      </div>
+      <small class="meta">API: thecatapi.com</small>
+    </section>
+
+    <!-- 3) WEATHER -->
+    <section class="card" id="weatherCard">
+      <div class="card__head">
+        <h2>🌤️ Weather</h2>
+        <button class="btn" data-action="weather-refresh">Refresh</button>
+      </div>
+
+      <div class="row">
+        <label class="label">
+          City
+          <input class="input" id="weatherCity" placeholder="e.g., New York" value="New York" />
+        </label>
+        <button class="btn btn--primary" data-action="weather-search">Search</button>
+      </div>
+
+      <div class="status" data-status="weather"></div>
+      <div class="content">
+        <div class="kpi">
+          <div class="kpi__label">Temperature</div>
+          <div class="kpi__value" id="weatherTemp">--</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi__label">Wind</div>
+          <div class="kpi__value" id="weatherWind">--</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi__label">Condition</div>
+          <div class="kpi__value" id="weatherCode">--</div>
+        </div>
+      </div>
+      <small class="meta">APIs: Open-Meteo (geocoding + forecast)</small>
+    </section>
+
+    <!-- 4) CURRENCY -->
+    <section class="card" id="fxCard">
+      <div class="card__head">
+        <h2>💱 Currency</h2>
+        <button class="btn" data-action="fx-refresh">Refresh</button>
+      </div>
+
+      <div class="row">
+        <label class="label">
+          From
+          <select class="input" id="fxFrom">
+            <option>USD</option><option>EUR</option><option>GBP</option><option>CAD</option><option>JPY</option>
+          </select>
+        </label>
+        <label class="label">
+          To
+          <select class="input" id="fxTo">
+            <option>EUR</option><option>USD</option><option>GBP</option><option>CAD</option><option>JPY</option>
+          </select>
+        </label>
+        <button class="btn btn--primary" data-action="fx-convert">Convert</button>
+      </div>
+
+      <div class="status" data-status="fx"></div>
+      <div class="content">
+        <div class="big" id="fxRate">--</div>
+        <div class="sub" id="fxStamp">Last updated: --</div>
+      </div>
+      <small class="meta">API: open.er-api.com</small>
+    </section>
+
+    <!-- 5) TMDB -->
+    <section class="card" id="tmdbCard">
+      <div class="card__head">
+        <h2>🎬 Movies (TMDB)</h2>
+        <button class="btn" data-action="tmdb-refresh">Refresh</button>
+      </div>
+
+      <div class="row">
+        <label class="label grow">
+          TMDB API Key
+          <input class="input" id="tmdbKey" placeholder="Paste key (stored locally)" />
+        </label>
+        <button class="btn btn--primary" data-action="tmdb-savekey">Save</button>
+      </div>
+
+      <div class="status" data-status="tmdb"></div>
+      <div class="content">
+        <ul class="list" id="tmdbList"></ul>
+      </div>
+      <small class="meta">API: themoviedb.org (key required)</small>
+    </section>
+
+    <!-- 6) GITHUB -->
+    <section class="card" id="ghCard">
+      <div class="card__head">
+        <h2>🧑‍💻 GitHub User</h2>
+        <button class="btn" data-action="gh-refresh">Refresh</button>
+      </div>
+
+      <div class="row">
+        <label class="label grow">
+          Username
+          <input class="input" id="ghUser" placeholder="e.g., octocat" value="octocat" />
+        </label>
+        <button class="btn btn--primary" data-action="gh-search">Search</button>
+      </div>
+
+      <div class="status" data-status="gh"></div>
+      <div class="content profile" id="ghProfile">
+        <img class="avatar" id="ghAvatar" alt="GitHub avatar" />
+        <div>
+          <div class="profile__name" id="ghName">--</div>
+          <div class="profile__sub" id="ghBio">--</div>
+          <div class="chips">
+            <span class="chip" id="ghRepos">Repos: --</span>
+            <span class="chip" id="ghFollowers">Followers: --</span>
+          </div>
+          <a class="link" id="ghLink" href="#" target="_blank" rel="noreferrer">Open profile</a>
+        </div>
+      </div>
+      <small class="meta">API: api.github.com</small>
+    </section>
+
+    <!-- 7) JOKE -->
+    <section class="card" id="jokeCard">
+      <div class="card__head">
+        <h2>😂 Joke</h2>
+        <button class="btn" data-action="joke-refresh">Refresh</button>
+      </div>
+
+      <div class="status" data-status="joke"></div>
+      <div class="content">
+        <div class="quote" id="jokeText">--</div>
+        <div class="sub" id="jokeMeta">--</div>
+      </div>
+      <small class="meta">API: JokeAPI</small>
+    </section>
+
+    <!-- 8) RANDOM USER -->
+    <section class="card" id="ruCard">
+      <div class="card__head">
+        <h2>📇 Random User</h2>
+        <button class="btn" data-action="ru-refresh">Refresh</button>
+      </div>
+
+      <div class="status" data-status="ru"></div>
+      <div class="content profile">
+        <img class="avatar" id="ruAvatar" alt="Random user avatar" />
+        <div>
+          <div class="profile__name" id="ruName">--</div>
+          <div class="profile__sub" id="ruEmail">--</div>
+          <div class="profile__sub" id="ruLocation">--</div>
+        </div>
+      </div>
+      <small class="meta">API: randomuser.me</small>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year"></span> Jose A. Hernandez Soto — API Dashboard Grid</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
